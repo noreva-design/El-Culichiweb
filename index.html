@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Culichi | Cevichería y coctelería en el centro de Durango</title>
+<meta name="description" content="Aguachile, tostadas, coctel y pescado en una casona con jardín en Victoria Sur 105, centro de Durango. Mira la carta y aparta tu mesa por WhatsApp.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="El Culichi, cevichería y coctelería">
+<meta property="og:description" content="Mariscos en una casona con jardín, en el centro de Durango.">
+<meta property="og:image" content="assets/compartir.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icono.png">
+<link rel="preload" href="assets/sansita.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sansita;src:url(assets/sansita.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Cabin;src:url(assets/cabin.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--anil:#35429b;--noche:#1a2157;--agua:#12bccc;--barro:#9c3325;--sale:cubic-bezier(.23,1,.32,1);--m:clamp(1.15rem,5vw,5.2rem);--cab:4.8rem}
+*,::before,::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--cab);-webkit-text-size-adjust:100%}
+body{font:500 1.12rem/1.5 Cabin,"Gill Sans",sans-serif;color:var(--noche);background:#fff;overflow-x:clip}
+img,video,canvas{display:block;max-width:100%;height:auto}
+h1,h2,h3,.g{font-family:Sansita,serif;font-weight:800;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.4vw,5rem)}
+a{color:inherit;text-underline-offset:.2em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--barro);outline-offset:3px}
+section{padding:clamp(3.6rem,8vw,7.5rem) var(--m)}
+.salta{position:absolute;left:-999px;top:0;background:var(--noche);color:#fff;padding:.8rem 1.2rem;z-index:20}
+.salta:focus{left:0}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:3.3rem;padding:.5rem 1.6rem;border:0;border-radius:6px;font-weight:700;text-decoration:none;background:var(--anil);color:#fff;transition:transform .16s var(--sale),background-color .2s ease}
+.b:active{transform:scale(.97)}
+.b.li{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.b.cl{background:#fff;color:var(--noche)}
+.fila{display:flex;flex-wrap:wrap;gap:.7rem}
+@media(hover:hover) and (pointer:fine){.b:not(.li):hover{background:var(--barro);color:#fff}nav a:hover{text-decoration:underline}}
+
+.cab{position:sticky;top:0;z-index:10;background:#fff;height:var(--cab);display:flex;align-items:center;gap:2rem;padding:0 var(--m)}
+.cab>a:first-child{margin-right:auto}
+.cab>a img{width:118px}
+nav{display:flex;gap:1.8rem}
+nav a{text-decoration:none;font-weight:600;padding:.6rem 0}
+#menu{display:none;border:0;background:none;font-weight:700;min-height:2.9rem;padding:0 .5rem}
+.cab .b{min-height:2.7rem;padding:.3rem 1.2rem}
+
+/* el muro: cal arriba, franja azul abajo, y el arco */
+.port{padding:0 var(--m);height:calc(100svh - var(--cab));min-height:560px;max-height:1050px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) 7.6rem;column-gap:5vw;background:linear-gradient(var(--anil),var(--anil)) bottom/100% 7.6rem no-repeat}
+.port .tx{align-self:center}
+h1{font-size:clamp(3rem,min(6.1vw,11.6vh),6.7rem)}
+.port .tx p{font-size:1.25rem;margin:1.2rem 0 1.5rem;max-width:27rem}
+.arco{grid-column:2;grid-row:1/3;height:calc(100% - 1.4rem);margin-top:1.4rem;aspect-ratio:9/13.4;position:relative;border:3px solid var(--anil);border-bottom:0;border-radius:999px 999px 0 0;padding:14px 14px 0}
+.arco video{width:100%;height:100%;object-fit:cover;object-position:50% 70%;border-radius:999px 999px 0 0}
+.port .zoc{color:#fff;align-self:center;display:flex;flex-wrap:wrap;gap:.1rem 2.5rem}
+.port .zoc b{display:block}
+.pau{position:absolute;right:26px;bottom:14px;border:0;border-radius:6px;background:#fff;color:var(--noche);font-weight:700;min-height:2.8rem;padding:.2rem 1rem}
+
+/* tostada que se arma al bajar */
+.arma{padding:0;height:330vh;background:#fff}
+.fijo{position:sticky;top:var(--cab);height:calc(100svh - var(--cab));display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:100%;overflow:hidden}
+.fijo canvas{height:100%;width:auto;max-width:56vw;max-height:1200px;object-fit:cover;object-position:50% 100%}
+.fijo .tx{align-self:center;padding:1rem var(--m) 1rem 5vw}
+.pas{list-style:none;padding:0;margin-top:1.8rem;font-size:clamp(1.3rem,2.1vw,1.9rem);line-height:1.5}
+.pas li{color:#5d638c;transition:color .2s ease,transform .25s var(--sale)}
+.pas li.si{color:var(--barro);font-weight:700;transform:translateX(12px)}
+
+.frio{background:var(--agua);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.8rem);align-items:start}
+.frio .t{grid-column:1/8;align-self:end}
+.frio .t p{margin-top:1rem;max-width:30rem}
+.frio figure img{width:100%;border-radius:4px}
+.frio figcaption{font:800 clamp(1.5rem,2.4vw,2.2rem)/1.1 Sansita,serif;margin-top:.7rem}
+.frio .a{grid-column:8/13;grid-row:1/3}
+.frio .c{grid-column:1/5}
+.frio .d{grid-column:5/8}
+
+.carta{display:grid;grid-template-columns:4fr 8fr;gap:2.5rem 5vw}
+.carta .t{position:sticky;top:calc(var(--cab) + 2rem);align-self:start}
+.carta .t p{margin:1.1rem 0 1.5rem;max-width:24rem}
+.lis{columns:2;column-gap:4vw}
+.lis div{break-inside:avoid;padding-bottom:2.2rem}
+.lis h3{font-size:1.75rem;color:var(--barro);margin-bottom:.6rem}
+.lis ul{list-style:none;padding:0;font-size:1.25rem;line-height:1.75}
+
+.car{background:#17130f;color:#fff;padding:0;display:grid;grid-template-columns:minmax(0,1fr) min(44vw,640px)}
+.car .tx{padding:clamp(3.6rem,8vw,7.5rem) var(--m);align-self:end}
+.car h2{font-size:clamp(3.4rem,9vw,8.4rem)}
+.car p{max-width:26rem;margin-top:1.3rem}
+.car .v{position:relative}
+.car video{width:100%;height:100%;max-height:820px;object-fit:cover}
+
+.casa{padding-bottom:0;background:linear-gradient(var(--anil),var(--anil)) bottom/100% clamp(4rem,9vw,8rem) no-repeat}
+.casa .t{display:grid;grid-template-columns:7fr 5fr;gap:1rem 5vw;align-items:end;margin-bottom:clamp(2rem,5vw,4rem)}
+.arcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,2.4vw,2.4rem);align-items:end}
+.arcs div{border:3px solid var(--anil);border-bottom:0;border-radius:999px 999px 0 0;padding:10px 10px 0}
+.arcs img{width:100%;border-radius:999px 999px 0 0;aspect-ratio:9/14;object-fit:cover}
+.arcs div:nth-child(2) img,.arcs div:nth-child(3) img{aspect-ratio:9/16.500}
+
+.peq{display:grid;grid-template-columns:5fr 7fr;gap:2rem 5vw;align-items:center}
+.peq p{margin-top:1.1rem;max-width:25rem}
+.peq .f{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.peq img{width:100%;border-radius:4px}
+.peq figcaption{font-weight:700;margin-top:.5rem}
+
+.opi{background:#e3f5f7}
+.opi .q{font:800 clamp(2rem,4.6vw,4.2rem)/1.08 Sansita,serif;max-width:17em}
+.opi cite{display:block;font:600 1.08rem/1.4 Cabin,sans-serif;margin-top:1rem}
+.opi .r{display:grid;grid-template-columns:5fr 7fr;gap:2rem 5vw;margin-top:clamp(2rem,5vw,4rem);align-items:end}
+.opi .r b{font:800 3.4rem/1 Sansita,serif;display:block}
+
+.mesa{background:var(--anil);color:#fff;display:grid;grid-template-columns:6fr 6fr;gap:2.5rem 6vw}
+.mesa .t p{margin-top:1.1rem;max-width:28rem}
+.mesa form{background:#fff;color:var(--noche);border-radius:8px;padding:clamp(1.3rem,3vw,2.4rem);display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.mesa label{font-weight:700;display:block;min-width:0}
+.mesa .w{grid-column:1/-1}
+.mesa input,.mesa select{display:block;width:100%;min-height:3.2rem;margin-top:.35rem;padding:.3rem .8rem;border:2px solid var(--noche);border-radius:6px;background:#fff;font-weight:600}
+.mesa :focus-visible{outline-color:#12bccc}
+.mesa output{font-weight:600;min-height:3em}
+.mesa table{border-collapse:collapse;margin:1.8rem 0}
+.mesa th,.mesa td{text-align:left;padding:.3rem 1.8rem .3rem 0}
+.mesa .b[aria-disabled=true]{background:#5b6080;pointer-events:none}
+.don{display:grid;grid-template-columns:7fr 5fr;gap:2rem 5vw;align-items:end}
+.don p{margin-top:1.1rem;font-size:1.25rem;max-width:30rem}
+
+footer{background:var(--noche);color:#fff;padding:2.6rem var(--m);display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
+footer img{width:190px;margin-right:auto}
+footer a{padding:.6rem 0}
+
+@media(max-width:900px){
+:root{--cab:4.4rem}
+#menu{display:block}
+nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direction:column;gap:0;padding:.2rem var(--m) 1.3rem;border-bottom:8px solid var(--anil)}
+nav.ab{display:flex}
+nav a{font-size:1.3rem;padding:.7rem 0}
+.cab{gap:.6rem}.cab>a img{width:98px}
+.port{height:auto;max-height:none;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;background:linear-gradient(var(--anil),var(--anil)) bottom/100% 13rem no-repeat}
+.port .tx{padding:1.4rem 0 1.6rem}
+h1{font-size:clamp(2.8rem,12.6vw,6rem)}
+.port .tx p{font-size:1.15rem;margin:.9rem 0 1.1rem}
+.arco{grid-column:1;grid-row:2;width:min(100%,440px);height:auto;margin:0 auto;aspect-ratio:9/12;padding:10px 10px 0}
+.port .zoc{grid-row:3;padding:1.3rem 0 1.6rem;min-height:7rem}
+.arma{height:300vh}
+.fijo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.fijo canvas{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 75%}
+.fijo .tx{padding:1.1rem var(--m) 1.3rem;grid-row:2}
+.fijo h2{font-size:clamp(2.1rem,8.6vw,3.6rem)}
+.pas{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:.6rem;font-size:1.15rem}
+.pas li.si{transform:none}
+.frio{display:grid;grid-template-columns:1fr 1fr}
+.frio .t,.frio .a{grid-column:1/-1;grid-row:auto}
+.frio .c{grid-column:1}.frio .d{grid-column:2}
+.carta,.car,.casa .t,.peq,.opi .r,.mesa,.don{grid-template-columns:minmax(0,1fr)}
+.carta .t{position:static}
+.car .tx{padding-bottom:2rem}
+.car video{max-height:none;aspect-ratio:1/1.15}
+.arcs{grid-template-columns:1fr 1fr}
+.arcs div:nth-child(n) img{aspect-ratio:9/14}
+.arcs div:nth-child(-n+2){border-bottom:3px solid var(--anil);padding-bottom:10px}
+}
+.cab .b{white-space:nowrap}
+@media(max-width:370px){.cab .b{padding:.3rem .8rem;font-size:1rem}.cab>a img{width:86px}}
+@media(max-width:560px){.lis{columns:1}.mesa form{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:720px) and (min-width:901px){.port .tx p{margin:.8rem 0 1rem;font-size:1.12rem}.pas{margin-top:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b,.pas li{transition:none}.arma{height:auto}.fijo{position:static}.pas li,.pas li.si{color:var(--noche);font-weight:500;transform:none}}
+</style>
+</head>
+<body>
+<a class="salta" href="#carta">Saltar a la carta</a>
+<header class="cab">
+<a href="#inicio" aria-label="El Culichi, inicio"><img src="assets/logo.webp" width="640" height="332" alt="El Culichi, cevichería y coctelería"></a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menú</button>
+<nav id="nav" aria-label="Principal"><a href="#carta">Carta</a><a href="#casona">La casona</a><a href="#opiniones">Opiniones</a><a href="#llegar">Cómo llegar</a></nav>
+<a class="b" href="#mesa">Apartar mesa</a>
+</header>
+<main>
+<section class="port" id="inicio">
+<div class="tx"><h1>Aguachile y coctel en una casona con jardín</h1>
+<p>Cevichería y coctelería en el centro de Durango.</p>
+<div class="fila"><a class="b" href="#mesa">Apartar mesa</a><a class="b li" href="#carta">Ver la carta</a></div></div>
+<div class="arco"><video data-v src="assets/casona.mp4" poster="assets/casona.jpg" width="900" height="1600" muted loop playsinline preload="metadata" aria-label="Recorrido por el pasillo, los corredores y el patio de El Culichi"></video><button class="pau">Pausar</button></div>
+<div class="zoc"><p><b id="abre"></b><span>Victoria Sur 105, frente al Museo del Aguacate</span></p></div>
+</section>
+
+<section class="arma" id="plebita">
+<div class="fijo">
+<canvas id="lienzo" width="960" height="1200" role="img" aria-label="Una tostada que se va armando con pepino, atún, pulpo, camarón, aguacate y salsa"></canvas>
+<div class="tx"><h2>Así se arma la tostada Plebita</h2>
+<ol class="pas"><li>Tostada y pepino</li><li>Atún</li><li>Pulpo</li><li>Camarón</li><li>Aguacate</li><li>Y su salsa</li></ol></div>
+</div>
+</section>
+
+<section class="frio">
+<div class="t"><h2>Frío, con limón y para compartir</h2><p>El botanero trae poquito de todo, para probar cada cosa en un solo plato.</p></div>
+<figure class="a"><img src="assets/coctel.webp" width="1300" height="1462" loading="lazy" alt="Copa de coctel con camarones empanizados en la orilla"><figcaption>Coctel Culichi</figcaption></figure>
+<figure class="c"><img src="assets/aguachile.webp" width="1300" height="1203" loading="lazy" alt="Plato de atún en láminas con chile, cebolla morada y aguacate"><figcaption>Aguachile de atún</figcaption></figure>
+<figure class="d"><img src="assets/botanero.webp" width="1000" height="1150" loading="lazy" alt="Plato visto desde arriba con atún, camarón y cebolla morada"><figcaption>El botanero</figcaption></figure>
+</section>
+
+<section class="carta" id="carta">
+<div class="t"><h2>La carta</h2><p>Estos son platillos que han publicado. Pregunta por WhatsApp qué hay hoy y los precios.</p><a class="b" data-wa="Hola, vi su página. ¿Me pueden mandar la carta completa con precios?">Pedir la carta completa</a></div>
+<div class="lis">
+<div><h3>Fríos</h3><ul><li>Aguachile</li><li>Aguachile de atún</li><li>El botanero</li><li>Coctel Culichi</li><li>Ostiones</li><li>Shots de ostiones</li></ul></div>
+<div><h3>Tostadas</h3><ul><li>Plebita</li><li>De atún</li><li>De aguachile</li></ul></div>
+<div><h3>Tacos y quesadillas</h3><ul><li>Tacos de camarón capeados</li><li>Tacos de marlin</li><li>Tacos de pulpo al ajillo</li><li>Quesadillas de pulpo</li></ul></div>
+<div><h3>Camarones</h3><ul><li>Para picar</li><li>Al coco</li><li>Roca</li><li>Franciscanos</li></ul></div>
+<div><h3>Pescado, sopa y pasta</h3><ul><li>Pescado a la diabla</li><li>Chicharrón de pescado</li><li>Sopa marinera</li><li>Pasta Culichi</li></ul></div>
+<div><h3>Para cerrar</h3><ul><li>Flan del Culichi</li><li>Shots de mezcal</li></ul></div>
+</div>
+</section>
+
+<section class="car">
+<div class="tx"><h2>También al carbón</h2><p>Pescado y camarón directo a la parrilla. Pregunta qué van a poner hoy.</p></div>
+<div class="v"><video data-v src="assets/carbon.mp4" poster="assets/carbon.jpg" width="900" height="1600" muted loop playsinline preload="none" aria-label="Pescado y camarones asándose en la parrilla"></video><button class="pau">Pausar</button></div>
+</section>
+
+<section class="casa" id="casona">
+<div class="t"><h2>Pasa hasta el patio</h2><p>Arcos de cantera, puertas azules y plantas por todos lados. Hay mesas adentro y al aire libre.</p></div>
+<div class="arcs">
+<div><img src="assets/farol.webp" width="820" height="1276" loading="lazy" alt="Lámparas de palma bajo un arco de cantera"></div>
+<div><img src="assets/patio.webp" width="820" height="1276" loading="lazy" alt="Patio con pasto, arcos y macetas"></div>
+<div><img src="assets/puerta.webp" width="820" height="1276" loading="lazy" alt="Puerta azul de madera con un cráneo de res arriba"></div>
+<div><img src="assets/pasillo.webp" width="820" height="1139" loading="lazy" alt="Pasillo de piso rojo que lleva al patio"></div>
+</div>
+</section>
+
+<section class="peq">
+<div><h2>¿Y si los niños no quieren pescado?</h2><p>Hay hamburguesa con papas y nuggets de pollo para ellos.</p></div>
+<div class="f"><figure><img src="assets/hamburguesa.webp" width="1000" height="900" loading="lazy" alt="Hamburguesa con lechuga, jitomate y papas a la francesa"><figcaption>Hamburguesa infantil</figcaption></figure><figure><img src="assets/nuggets.webp" width="1000" height="900" loading="lazy" alt="Nuggets de pollo sobre lechuga con aderezo"><figcaption>Nuggets de pollo</figcaption></figure></div>
+</section>
+
+<section class="opi" id="opiniones">
+<h2 class="salta">Opiniones</h2>
+<blockquote><p class="q">“Música de buen gusto, servicio rápido, muy rico y bien servido”</p><cite>Gloria Amaya, en Google</cite></blockquote>
+<div class="r"><p><b>4.6 de 5</b>en Google, con 304 opiniones (diciembre de 2026)</p>
+<blockquote><p>“Las porciones son generosas, como para compartir, el sazón es rico y el servicio bueno.”</p><cite>Gaby Salazar, en Google</cite></blockquote></div>
+</section>
+
+<section class="mesa" id="mesa">
+<div class="t"><h2>Aparta tu mesa</h2><p>Escoge día y hora y se abre WhatsApp con el mensaje listo. La mesa queda apartada cuando ellos te contesten. En días festivos el horario puede cambiar.</p>
+<table><tbody><tr><th>Martes a jueves</th><td>12 a 6 p.m.</td></tr><tr><th>Viernes a domingo</th><td>12 a 8 p.m.</td></tr><tr><th>Lunes</th><td>Cerrado</td></tr></tbody></table>
+<div class="fila"><a class="b li" href="tel:+526181856643">Llamar al 618 185 6643</a></div></div>
+<form id="f">
+<label>¿Qué día?<input type="date" id="dia"></label>
+<label>¿A qué hora?<select id="hora"></select></label>
+<label>¿Cuántos son?<input type="number" id="son" min="1" max="60" value="2" inputmode="numeric"></label>
+<label>¿Qué celebran?<select id="que"><option value="">Nada, solo comer</option><option>un cumpleaños</option><option>una posada</option><option>una comida de trabajo</option><option>otra cosa</option></select></label>
+<output class="w" id="res"></output>
+<a class="b w" id="manda">Mandar por WhatsApp</a>
+</form>
+</section>
+
+<section class="don" id="llegar">
+<div><h2>Victoria Sur 105, frente al Museo del Aguacate</h2><p>Zona Centro, Durango. Google marca la entrada como accesible en silla de ruedas.</p></div>
+<div class="fila"><a class="b" href="https://www.google.com/maps/search/?api=1&amp;query=El%20Culichi%20cevicher%C3%ADa%20y%20cocteler%C3%ADa%20Durango" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="b li" data-wa="Hola, vi su página y tengo una pregunta.">Preguntar por WhatsApp</a></div>
+</section>
+</main>
+<footer>
+<img src="assets/logo-blanco.webp" width="640" height="332" loading="lazy" alt="El Culichi">
+<a href="https://www.instagram.com/culichi_dgo/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/elculichirestaurante/" target="_blank" rel="noopener">Facebook</a>
+</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// WhatsApp: cambia el número solo aquí
+const WA='526181670476',pon=(a,t)=>{a.href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener'};
+$$('[data-wa]').forEach(a=>pon(a,a.dataset.wa));
+// menú
+const m=$('#menu'),n=$('#nav'),abre=v=>{n.classList.toggle('ab',v);m.setAttribute('aria-expanded',v);m.textContent=v?'Cerrar':'Menú'};
+m.onclick=()=>abre(!n.classList.contains('ab'));n.onclick=()=>abre(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('ab')){abre(false);m.focus()}});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// videos: se mueven solo cuando se ven
+$$('[data-v]').forEach(v=>{const b=v.parentElement.querySelector('.pau');let alto=quieto;const et=()=>b.textContent=v.paused?'Ver video':'Pausar';v.onplay=v.onpause=et;et();
+b.onclick=()=>{alto=!v.paused;v.paused?v.play():v.pause()};
+new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!alto)v.play().catch(()=>{})}else v.pause()},{threshold:.2}).observe(v)});
+// tostada: 42 cuadros que avanzan con el desplazamiento
+(()=>{const N=42,S=$('#plebita'),c=$('#lienzo'),x=c.getContext('2d'),P=$$('.pas li'),en=[2,6,13,16,19,28],I=[];let ult=-1,pide=0;
+const pinta=i=>{let k=i;while(k>=0&&!(I[k]&&I[k].complete&&I[k].naturalWidth))k--;if(k>=0)x.drawImage(I[k],0,0,960,1200)};
+const cuadro=()=>{pide=0;const r=S.getBoundingClientRect(),h=S.offsetHeight-$('.fijo').offsetHeight,p=quieto?1:Math.min(1,Math.max(0,(-r.top+80)/(h*.88))),i=Math.round(p*(N-1));if(i!==ult){ult=i;pinta(i);let a=-1;en.forEach((e,k)=>{if(i>=e)a=k});P.forEach((l,k)=>l.classList.toggle('si',k===a))}};
+const va=()=>{if(!pide)pide=requestAnimationFrame(cuadro)};
+const carga=i=>{const g=new Image();g.onload=()=>{if(i<=ult||ult<0)pinta(Math.max(ult,0))};g.src=`assets/t${String(i).padStart(2,'0')}.webp`;I[i]=g};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();for(let i=0;i<N;i++)carga(i);va()}},{rootMargin:'900px'}).observe(S);
+addEventListener('scroll',va,{passive:true});addEventListener('resize',va);cuadro()})();
+// horario por día (0 = domingo): hora en que cierran
+const CIERRA={0:20,2:18,3:18,4:18,5:20,6:20},hh=h=>`${h>12?h-12:h} p.m.`;
+const ya=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Monterrey',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(q=>[q.type,q.value]));return{h:+p.hour,d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),f:`${p.year}-${p.month}-${p.day}`}};
+const T=ya(),ci=CIERRA[T.d];
+$('#abre').textContent=!ci?'Hoy lunes cierran. Abren mañana a las 12':T.h<12?'Hoy abren a las 12':T.h<ci?`Abierto hoy hasta las ${hh(ci)}`:T.d===0?'Ya cerraron. Abren el martes a las 12':'Ya cerraron. Abren mañana a las 12';
+// apartar mesa
+const D=$('#dia'),H=$('#hora'),M=$('#manda');D.min=T.f;
+function horas(){const w=D.value?new Date(D.value+'T12:00').getDay():null,c=w===null?20:CIERRA[w],a=H.value;H.innerHTML='';if(!c){H.add(new Option('Cerrado',''));H.disabled=true;return}
+H.disabled=false;const ini=D.value===T.f?Math.max(12,T.h+1):12;for(let h=ini;h<c;h++)H.add(new Option(h===12?'12 del día':hh(h),h));if(!H.length){H.add(new Option('Ya no hay horas hoy',''));H.disabled=true}if([...H.options].some(o=>o.value===a))H.value=a}
+function dice(){const s=Math.round(+$('#son').value),q=$('#que').value,R=$('#res'),mal=t=>{R.textContent=t;M.setAttribute('aria-disabled','true');M.removeAttribute('href')};
+if(!D.value)return mal('Escoge el día para armar tu mensaje.');
+if(D.value<T.f)return mal('Ese día ya pasó. Escoge otro.');
+if(new Date(D.value+'T12:00').getDay()===1)return mal('Los lunes cierran. Escoge otro día.');
+if(!H.value)return mal('Hoy ya no alcanzas. Escoge otro día.');
+if(!(s>=1))return mal('Dinos cuántos son.');
+const f=new Date(D.value+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}).replace(',',''),h=+H.value===12?'las 12 del día':+H.value===13?'la 1 p.m.':'las '+hh(+H.value),t=`mesa para ${s} ${s===1?'persona':'personas'} el ${f} a ${h}${q?`, para celebrar ${q}`:''}`;
+R.textContent=`Vas a pedir ${t}.`;M.removeAttribute('aria-disabled');pon(M,`Hola, quiero apartar ${t}. ¿Tienen lugar?`)}
+D.oninput=()=>{horas();dice()};H.oninput=$('#son').oninput=$('#que').oninput=dice;$('#f').onsubmit=e=>e.preventDefault();horas();H.value='14';dice();
+</script>
+</body>
+</html>
